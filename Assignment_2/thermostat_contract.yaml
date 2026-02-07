@@ -1,0 +1,35 @@
+dataContractSpecification: 0.9.3
+id: urn:datacontract:iot:thermostat-telemetry
+version: 1.0.0
+
+info:
+  title: "Smart Thermostat Telemetry"
+  description: "Minute-by-minute temperature and battery levels from the fleet."
+  owner: "IoT Hardware Team"
+
+schema:
+  type: object
+  properties:
+    device_id:
+      type: string
+    temperature_celsius:
+      type: number
+      # physical_mapping: temp_c
+    battery_level:
+      type: number
+      # physical_mapping: batt_lvl
+
+quality:
+  - name: realistic_temperature_range
+    type: validity
+    description: "Filters out sensor failure defaults (9999) and extreme outliers."
+    expression: "temperature_celsius >= -30 AND temperature_celsius <= 60"
+    threshold: "100%"
+    enforcement: hard
+
+  - name: battery_level_bounds
+    type: validity
+    description: "Ensures battery percentage is between 0.0 and 1.0 inclusive."
+    expression: "battery_level >= 0.0 AND battery_level <= 1.0"
+    threshold: "100%"
+    enforcement: hard

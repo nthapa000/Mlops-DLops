@@ -1,0 +1,32 @@
+dataContractSpecification: 0.9.3
+id: urn:datacontract:fintech:fraud-detection-tx
+version: 1.0.0
+
+info:
+  title: "Fraud Detection Transaction Feed"
+  description: "Real-time transaction log for fraud model scanning."
+  owner: "Banking Core Team"
+
+schema:
+  type: object
+  properties:
+    account_source_id:
+      type: string
+      description: "Unique 10-char uppercase alphanumeric ID for the source account."
+      # physical_mapping: acct_src
+    account_destination_id:
+      type: string
+      # physical_mapping: acct_dest
+    transaction_timestamp:
+      type: string
+      format: date-time
+      # physical_mapping: tx_ts
+
+quality:
+  - name: account_id_format_check
+    type: validity
+    description: "Enforces 10-character uppercase alphanumeric account IDs."
+    # REGEXP explanation: ^ (start), [A-Z0-9] (Uppercase/digits), {10} (exactly 10), $ (end)
+    expression: "REGEXP_LIKE(account_source_id, '^[A-Z0-9]{10}$')"
+    threshold: "100%"
+    enforcement: hard  # CIRCUIT BREAKER: Must block pipeline to prevent fraud model failure.

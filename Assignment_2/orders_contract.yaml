@@ -1,0 +1,37 @@
+dataContractSpecification: 0.9.3
+id: urn:datacontract:ecommerce:flash-sale-orders
+version: 1.0.0
+
+info:
+  title: "Flash Sale Real-Time Orders"
+  description: "Real-time feed for Marketing Dashboard to adjust ad spend."
+  owner: "Order Management Team"
+
+schema:
+  type: object
+  properties:
+    order_total_usd:
+      type: number
+      minimum: 0
+      description: "Total value of the order."
+      # physical_mapping: o_total
+    
+    status:
+      type: string
+      enum: [PAID, SHIPPED, CANCELLED]
+      description: "Logical status of the order mapped from status_code."
+      # mapping: 2=PAID, 5=SHIPPED, 9=CANCELLED
+
+quality:
+  - name: order_total_positive
+    type: validity
+    expression: "order_total_usd >= 0"
+    threshold: "100%"
+    enforcement: hard
+
+  - name: valid_status_code_mapping
+    type: validity
+    description: "Rejects records where physical status_code is not 2, 5, or 9."
+    expression: "status_code IN (2, 5, 9)"
+    threshold: "100%"
+    enforcement: hard

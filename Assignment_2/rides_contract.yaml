@@ -1,0 +1,96 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# DATA CONTRACT: CityMove Ride-Share
+# ═══════════════════════════════════════════════════════════════════════════
+#
+# NEGOTIATION SUMMARY
+# ───────────────────
+# Producer: CityMove Data Engineering Team
+# Consumer: Machine Learning Team (Dynamic Pricing Algorithm)
+#
+# Agreed Terms:
+#   - Logical mapping implemented to replace cryptic physical column names.
+#   - PII protection: Passenger ID marked as PII for compliance.
+#   - SLA: Data must be available within 30 mins of ride completion (ML retraining).
+#   - Trade-off: Hard enforcement on fare and ratings to prevent model crashes;
+#     negative fares or out-of-bounds ratings will be blocked.
+# ═══════════════════════════════════════════════════════════════════════════
+
+dataContractSpecification: 0.9.3
+id: urn:datacontract:citymove:rides-log
+version: 1.0.0
+
+info:
+  title: "CityMove Ride-Share Logistics"
+  description: |
+    Core ride data for dynamic pricing models. Includes timing,
+    revenue, and driver feedback.
+  owner: "Data Engineering Team"
+  contact:
+    name: "CityMove Data Platform"
+    email: "data-eng@citymove.com"
+  classification: internal
+  tags: [mobility, pricing, ml, pii]
+
+schema:
+  type: object
+  properties:
+    ride_id:
+      type: string
+      description: "Unique identifier for the ride."
+      # physical_mapping: r_id
+    
+    pickup_timestamp:
+      type: string
+      format: date-time
+      description: "Timestamp when the ride started (UTC)."
+      # physical_mapping: ts_start
+
+    passenger_id:
+      type: integer
+      description: "Unique identifier for the passenger."
+      pii: true
+      # physical_mapping: pax_id
+
+    driver_rating:
+      type: number
+      minimum: 1.0
+      maximum: 5.0
+      description: "Driver rating provided by passenger (1.0 - 5.0)."
+      # physical_mapping: d_rating
+
+    fare_amount_usd:
+      type: number
+      minimum: 0.0
+      description: "Total final fare paid by the passenger in USD."
+      # physical_mapping: fare_final
+
+    distance_meters:
+      type: integer
+      description: "Total distance traveled during the ride in meters."
+      # physical_mapping: dist_m
+
+  required: [ride_id, pickup_timestamp, passenger_id, distance_meters]
+
+sla:
+  freshness:
+    threshold: "30 minutes"
+    description: "Maximum latency from ride completion to data availability."
+
+quality:
+  - name: fare_non_negative
+    type: validity
+    expression: "fare_amount_usd >= 0"
+    threshold: "100%"
+    enforcement: hard
+
+  - name: driver_rating_range
+    type: validity
+    expression: "driver_rating >= 1.0 AND driver_rating <= 5.0"
+    threshold: "100%"
+    enforcement: hard
+
+  - name: distance_not_null
+    type: completeness
+    column: distance_meters
+    threshold: "100%"
+    enforcement: hard
