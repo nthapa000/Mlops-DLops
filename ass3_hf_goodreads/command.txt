@@ -1,0 +1,8 @@
+docker build -t hf_goodreads_train -f Dockerfile.train .
+docker run --rm hf_goodreads_train
+
+#training the model 
+python -m scripts.train
+
+#huggingface model link
+https://huggingface.co/nthapa/distilbert-goodreads-genres

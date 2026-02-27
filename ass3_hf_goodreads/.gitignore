@@ -1,0 +1,58 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env/
+.envrc/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Model outputs / training artifacts
+# =========================
+results/
+logs/
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+*.pickle
+*.pkl
+
+# HuggingFace cache
+.cache/
+.huggingface/
+transformers_cache/
+
+# =========================
+# Large datasets
+# =========================
+data/goodreads_data/
+*.json.gz
+
+# =========================
+# Docker
+# =========================
+*.tar
+*.log
+docker-compose.override.yml
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
