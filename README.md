@@ -12,8 +12,8 @@
 |---|---|
 | 📊 **WandB Dashboard (Q1)** | [DLOps-Assignment5-ViT-CIFAR100](https://wandb.ai/m25csa019-iit-jodhpur/DLOps-Assignment5-ViT-CIFAR100) |
 | 📊 **WandB Dashboard (Q2)** | [Q2-Adversarial-ART](https://wandb.ai/m25csa019-iit-jodhpur/Q2-Adversarial-ART/runs/oq4j17yx) |
-| 🤗 **HuggingFace Model** | [vit-small-cifar100-lora](https://huggingface.co/m25csa019/vit-small-cifar100-lora) |
-| 📂 **GitHub Branch** | [Assignment 5](https://github.com/nthapa000/Mlops-DLops/tree/Assignment---5) |
+| 🤗 **HuggingFace Model** | [vit-small-cifar100-lora](https://huggingface.co/nthapa/vit-small-cifar100-lora) |
+| 📂 **GitHub Branch** | [Assignment 5](https://github.com/nthapa000/Mlops-DLops/tree/Assignment-5) |
 
 ---
 
