@@ -1,0 +1,26 @@
+# Environment — never commit real keys
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Model weights (large files — push manually or via Git LFS)
+checkpoints/
+best_model_hf/
+
+# Data (downloaded automatically)
+data/
+
+# Matplotlib outputs (regenerated on run)
+*.png
+
+# optuna
+optuna.db
+
+.venv

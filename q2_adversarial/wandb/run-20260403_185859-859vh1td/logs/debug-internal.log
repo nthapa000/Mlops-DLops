@@ -1,0 +1,17 @@
+{"time":"2026-04-03T18:58:59.820860285+05:30","level":"INFO","msg":"wandb-core"}
+{"time":"2026-04-03T18:58:59.828767769+05:30","level":"INFO","msg":"stream: starting","core version":"0.25.1"}
+{"time":"2026-04-03T18:59:00.314832259+05:30","level":"INFO","msg":"stream: created new stream","id":"859vh1td"}
+{"time":"2026-04-03T18:59:00.315051563+05:30","level":"INFO","msg":"stream: started"}
+{"time":"2026-04-03T18:59:00.3151445+05:30","level":"INFO","msg":"handler: started"}
+{"time":"2026-04-03T18:59:00.315170133+05:30","level":"INFO","msg":"writer: started","stream_id":"859vh1td"}
+{"time":"2026-04-03T18:59:00.315248307+05:30","level":"INFO","msg":"sender: started"}
+{"time":"2026-04-03T18:59:00.619380012+05:30","level":"ERROR","msg":"api: HTTP error","status":404,"method":"POST","url":"https://api.wandb.ai/graphql"}
+{"time":"2026-04-03T18:59:00.619478284+05:30","level":"ERROR","msg":"runupserter: failed to init run","error":"returned error 404: {\"data\":{\"upsertBucket\":null},\"errors\":[{\"message\":\"entity your_wandb_username not found during upsertBucket\",\"path\":[\"upsertBucket\"]}]}"}
+{"time":"2026-04-03T18:59:00.939225283+05:30","level":"INFO","msg":"stream: closing"}
+{"time":"2026-04-03T18:59:00.939762222+05:30","level":"ERROR","msg":"sender: uploadConfigFile: runhandle: run not yet initialized"}
+{"time":"2026-04-03T18:59:00.940382759+05:30","level":"ERROR","msg":"runfiles: runhandle: run not yet initialized"}
+{"time":"2026-04-03T18:59:00.940728198+05:30","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-04-03T18:59:00.940743488+05:30","level":"INFO","msg":"handler: closed"}
+{"time":"2026-04-03T18:59:00.94078052+05:30","level":"INFO","msg":"sender: closed"}
+{"time":"2026-04-03T18:59:00.940786493+05:30","level":"INFO","msg":"stream: closed"}
+{"time":"2026-04-03T18:59:00.9654041+05:30","level":"ERROR","msg":"stream: runURL: runhandle: run not yet initialized"}

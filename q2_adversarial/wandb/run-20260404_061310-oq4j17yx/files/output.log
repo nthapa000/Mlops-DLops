@@ -1,0 +1,68 @@
+▸ Loading saved ResNet-18 …
+  ✅ Loaded
+  Test set: 5000 images
+
+▸ Generating PGD (ε=0.3) …
+                                                              
+  Done in 2623.7s
+  Perturbation stats (pixel space):
+    Mean: 0.0395, Max: 0.0785, L2: 2.6781
+  [PGD-Det] Ep 1/10  TrLoss=0.7074  TrAcc=51.3%  ValAcc=50.8%
+  [PGD-Det] Ep 2/10  TrLoss=0.8284  TrAcc=50.4%  ValAcc=49.7%
+  [PGD-Det] Ep 3/10  TrLoss=0.7256  TrAcc=56.5%  ValAcc=64.0%
+  [PGD-Det] Ep 4/10  TrLoss=0.4940  TrAcc=76.9%  ValAcc=55.6%
+  [PGD-Det] Ep 5/10  TrLoss=0.1965  TrAcc=92.2%  ValAcc=77.2%
+  [PGD-Det] Ep 6/10  TrLoss=0.0563  TrAcc=97.8%  ValAcc=97.5%
+  [PGD-Det] Ep 7/10  TrLoss=0.0307  TrAcc=98.8%  ValAcc=96.8%
+  [PGD-Det] Ep 8/10  TrLoss=0.0091  TrAcc=99.7%  ValAcc=99.0%
+  [PGD-Det] Ep 9/10  TrLoss=0.0050  TrAcc=99.9%  ValAcc=99.4%
+  [PGD-Det] Ep 10/10  TrLoss=0.0027  TrAcc=100.0%  ValAcc=99.3%
+
+  PGD-Det Best: 99.40%
+              precision    recall  f1-score   support
+
+       Clean       0.99      0.99      0.99       980
+ Adversarial       0.99      1.00      0.99      1020
+
+    accuracy                           0.99      2000
+   macro avg       0.99      0.99      0.99      2000
+weighted avg       0.99      0.99      0.99      2000
+
+
+▸ Generating BIM (ε=0.3) …
+  Done in 2604.2s
+  Perturbation stats (pixel space):
+    Mean: 0.0395, Max: 0.0785
+  [BIM-Det] Ep 1/10  TrLoss=0.7083  TrAcc=51.7%  ValAcc=51.2%
+  [BIM-Det] Ep 2/10  TrLoss=0.7765  TrAcc=50.6%  ValAcc=50.0%
+  [BIM-Det] Ep 3/10  TrLoss=0.7592  TrAcc=53.7%  ValAcc=51.0%
+  [BIM-Det] Ep 4/10  TrLoss=0.5231  TrAcc=74.7%  ValAcc=61.7%
+  [BIM-Det] Ep 5/10  TrLoss=0.2267  TrAcc=90.7%  ValAcc=68.8%
+  [BIM-Det] Ep 6/10  TrLoss=0.0805  TrAcc=96.8%  ValAcc=90.7%
+  [BIM-Det] Ep 7/10  TrLoss=0.0324  TrAcc=99.0%  ValAcc=80.3%
+  [BIM-Det] Ep 8/10  TrLoss=0.0183  TrAcc=99.4%  ValAcc=93.9%
+  [BIM-Det] Ep 9/10  TrLoss=0.0068  TrAcc=99.8%  ValAcc=99.2%
+  [BIM-Det] Ep 10/10  TrLoss=0.0043  TrAcc=99.9%  ValAcc=99.5%
+
+  BIM-Det Best: 99.50%
+              precision    recall  f1-score   support
+
+       Clean       1.00      0.99      0.99      1000
+ Adversarial       0.99      1.00      1.00      1000
+
+    accuracy                           0.99      2000
+   macro avg       1.00      0.99      0.99      2000
+weighted avg       1.00      0.99      0.99      2000
+
+
+────────────────────────────────────────
+  Attack     Best    Final
+────────────────────────────────────────
+     PGD   99.40%   99.35%
+     BIM   99.50%   99.50%
+────────────────────────────────────────
+  ✅ Logged samples
+
+======================================================================
+✅ DONE — 390.2 min
+======================================================================

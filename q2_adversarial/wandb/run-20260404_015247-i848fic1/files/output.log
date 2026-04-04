@@ -1,0 +1,30 @@
+▸ Loading saved ResNet-18 …
+  ✅ Loaded
+  Test set: 5000 images
+
+▸ Generating PGD adversarial (ε=0.1) …
+PGD - Batches:  82%|████████▎ | 33/40 [34:48<07:24, 63.43s/it]
+  Done in 2712.0s
+  [PGD-Det] Ep 1/10  TrAcc=49.6%  ValAcc=46.4%
+  [PGD-Det] Ep 2/10  TrAcc=50.1%  ValAcc=51.0%
+  [PGD-Det] Ep 3/10  TrAcc=49.4%  ValAcc=51.0%
+  [PGD-Det] Ep 4/10  TrAcc=51.2%  ValAcc=51.0%
+  [PGD-Det] Ep 5/10  TrAcc=51.3%  ValAcc=49.0%
+  [PGD-Det] Ep 6/10  TrAcc=51.8%  ValAcc=35.0%
+  [PGD-Det] Ep 7/10  TrAcc=53.6%  ValAcc=42.9%
+  [PGD-Det] Ep 8/10  TrAcc=54.1%  ValAcc=42.2%
+  [PGD-Det] Ep 9/10  TrAcc=57.2%  ValAcc=31.2%
+  [PGD-Det] Ep 10/10  TrAcc=60.0%  ValAcc=31.1%
+
+  PGD-Det Best: 51.00%
+              precision    recall  f1-score   support
+
+       Clean       0.22      0.17      0.19       980
+ Adversarial       0.36      0.45      0.40      1020
+
+    accuracy                           0.31      2000
+   macro avg       0.29      0.31      0.30      2000
+weighted avg       0.29      0.31      0.30      2000
+
+
+▸ Generating BIM adversarial (ε=0.1) …

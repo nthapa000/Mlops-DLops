@@ -1,0 +1,28 @@
+{
+  "os": "Linux-4.18.0-372.9.1.el8.x86_64-x86_64-with-glibc2.28",
+  "python": "CPython 3.13.12",
+  "startedAt": "2026-04-04T00:43:10.701474Z",
+  "program": "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_fix_detection.py",
+  "codePath": "Assignment5/q2_adversarial/q2_fix_detection.py",
+  "codePathLocal": "q2_fix_detection.py",
+  "git": {
+    "remote": "https://github.com/nthapa000/Mlops-DLops.git",
+    "commit": "a354386e403429cbfbc55f2bd13381a6e2edf862"
+  },
+  "email": "m25csa019@iitj.ac.in",
+  "root": "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial",
+  "host": "login.cse.iitj.ac.in",
+  "executable": "/csehome/m25csa019/miniconda3/bin/python",
+  "cpu_count": 32,
+  "cpu_count_logical": 32,
+  "disk": {
+    "/": {
+      "total": "804913152000",
+      "used": "123202207744"
+    }
+  },
+  "memory": {
+    "total": "269827424256"
+  },
+  "writerId": "7avj7yi35ddc0smd9737r29sbvlrel41"
+}

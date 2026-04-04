@@ -1,0 +1,54 @@
+_wandb:
+    value:
+        cli_version: 0.25.1
+        e:
+            7avj7yi35ddc0smd9737r29sbvlrel41:
+                codePath: Assignment5/q2_adversarial/q2_fix_detection.py
+                codePathLocal: q2_fix_detection.py
+                cpu_count: 32
+                cpu_count_logical: 32
+                disk:
+                    /:
+                        total: "804913152000"
+                        used: "123202207744"
+                email: m25csa019@iitj.ac.in
+                executable: /csehome/m25csa019/miniconda3/bin/python
+                git:
+                    commit: a354386e403429cbfbc55f2bd13381a6e2edf862
+                    remote: https://github.com/nthapa000/Mlops-DLops.git
+                host: login.cse.iitj.ac.in
+                memory:
+                    total: "269827424256"
+                os: Linux-4.18.0-372.9.1.el8.x86_64-x86_64-with-glibc2.28
+                program: /csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_fix_detection.py
+                python: CPython 3.13.12
+                root: /csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial
+                startedAt: "2026-04-04T00:43:10.701474Z"
+                writerId: 7avj7yi35ddc0smd9737r29sbvlrel41
+        m: []
+        python_version: 3.13.12
+        t:
+            "1":
+                - 1
+                - 5
+                - 41
+                - 53
+            "2":
+                - 1
+                - 5
+                - 41
+                - 53
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.13.12
+            "5": 0.25.1
+            "12": 0.25.1
+            "13": linux-x86_64
+approach:
+    value: unnormalized pixel space detection
+det_epochs:
+    value: 10
+det_eps:
+    value: 0.3

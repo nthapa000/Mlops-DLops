@@ -1,0 +1,77 @@
+
+======================================================================
+PART (i): ResNet-18 Training + FGSM (Scratch vs ART)
+======================================================================
+100%|█| 170M/170M [00:15<00:00, 11
+  CIFAR-10  train=25000 | test=5000
+
+▸ Training ResNet-18 from scratch …
+Traceback (most recent call last):
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 622, in <module>
+    main()
+    ~~~~^^
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 607, in main
+    resnet18, art_clf, test_x, test_y, test_loader = part_i(run)
+                                                     ~~~~~~^^^^^
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 260, in part_i
+    train_acc = train_model(resnet18, train_loader, RESNET18_EPOCHS, LR,
+                            desc="ResNet18")
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 140, in train_model
+    out = model(imgs)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torchvision/models/resnet.py", line 285, in forward
+    return self._forward_impl(x)
+           ~~~~~~~~~~~~~~~~~~^^^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torchvision/models/resnet.py", line 276, in _forward_impl
+    x = self.layer4(x)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torchvision/models/resnet.py", line 100, in forward
+    identity = self.downsample(x)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/modules/batchnorm.py", line 194, in forward
+    return F.batch_norm(
+           ~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        self.eps,
+        ^^^^^^^^^
+    )
+    ^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/nn/functional.py", line 2846, in batch_norm
+    return torch.batch_norm(
+           ~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<7 lines>...
+        torch.backends.cudnn.enabled,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+KeyboardInterrupt

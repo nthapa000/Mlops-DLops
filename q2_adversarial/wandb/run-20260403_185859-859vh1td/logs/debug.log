@@ -1,0 +1,13 @@
+2026-04-03 18:58:59,003 INFO    MainThread:2476405 [wandb_setup.py:_flush():81] Current SDK version is 0.25.1
+2026-04-03 18:58:59,003 INFO    MainThread:2476405 [wandb_setup.py:_flush():81] Configure stats pid to 2476405
+2026-04-03 18:58:59,003 INFO    MainThread:2476405 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-04-03 18:58:59,004 INFO    MainThread:2476405 [wandb_init.py:setup_run_log_directory():717] Logging user logs to /csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/wandb/run-20260403_185859-859vh1td/logs/debug.log
+2026-04-03 18:58:59,004 INFO    MainThread:2476405 [wandb_init.py:setup_run_log_directory():718] Logging internal logs to /csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/wandb/run-20260403_185859-859vh1td/logs/debug-internal.log
+2026-04-03 18:58:59,004 INFO    MainThread:2476405 [wandb_init.py:init():844] calling init triggers
+2026-04-03 18:58:59,004 INFO    MainThread:2476405 [wandb_init.py:init():849] wandb.init called with sweep_config: {}
+config: {'batch_size': 128, 'resnet18_epochs': 25, 'resnet34_epochs': 10, 'lr': 0.01, 'dataset': 'CIFAR-10 (50%)', 'device': 'cpu', '_wandb': {}}
+2026-04-03 18:58:59,004 INFO    MainThread:2476405 [wandb_init.py:init():892] starting backend
+2026-04-03 18:58:59,773 INFO    MainThread:2476405 [wandb_init.py:init():895] sending inform_init request
+2026-04-03 18:58:59,808 INFO    MainThread:2476405 [wandb_init.py:init():903] backend started and connected
+2026-04-03 18:59:00,036 INFO    MainThread:2476405 [wandb_init.py:init():973] updated telemetry
+2026-04-03 18:59:00,044 INFO    MainThread:2476405 [wandb_init.py:init():997] communicating run to backend with 90.0 second timeout

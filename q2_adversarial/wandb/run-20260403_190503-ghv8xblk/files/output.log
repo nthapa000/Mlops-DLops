@@ -1,0 +1,45 @@
+
+======================================================================
+PART (i): ResNet-18 Training + FGSM (Scratch vs ART)
+======================================================================
+  CIFAR-10  train=25000 | test=5000
+
+▸ Training ResNet-18 from scratch …
+Traceback (most recent call last):
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 629, in <module>
+    main()
+    ~~~~^^
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 614, in main
+    resnet18, art_clf, test_x, test_y, test_loader, clean_acc = part_i(run)
+                                                                ~~~~~~^^^^^
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 268, in part_i
+    train_acc = train_model(resnet18, train_loader, RESNET18_EPOCHS, LR,
+                            desc="ResNet18", wandb_run=wandb_run)
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 147, in train_model
+    loss.backward()
+    ~~~~~~~~~~~~~^^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+KeyboardInterrupt

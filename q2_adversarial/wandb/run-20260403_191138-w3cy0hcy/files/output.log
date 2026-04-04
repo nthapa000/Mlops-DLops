@@ -1,0 +1,51 @@
+
+======================================================================
+PART (i): ResNet-18 Training + FGSM (Scratch vs ART)
+======================================================================
+  CIFAR-10  train=25000 | test=5000
+
+▸ Training ResNet-18 from scratch …
+Traceback (most recent call last):
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 560, in <module>
+    main()
+    ~~~~^^
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 551, in main
+    r18, art_clf, tx, ty, tl, ca = part_i(run)
+                                   ~~~~~~^^^^^
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 276, in part_i
+    train_acc = train_model(resnet18, train_loader, RESNET18_EPOCHS, LR,
+                            desc="ResNet18", wandb_run=wandb_run)
+  File "/csehome/m25csa019/Mlops-DLops/Assignment5/q2_adversarial/q2_adversarial.py", line 151, in train_model
+    optimizer.step()
+    ~~~~~~~~~~~~~~^^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/optim/lr_scheduler.py", line 166, in wrapper
+    return func.__get__(opt, opt.__class__)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/optim/optimizer.py", line 533, in wrapper
+    out = func(*args, **kwargs)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/optim/optimizer.py", line 81, in _use_grad
+    ret = func(*args, **kwargs)
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/optim/sgd.py", line 127, in step
+    sgd(
+    ~~~^
+        params,
+        ^^^^^^^
+    ...<12 lines>...
+        found_inf=getattr(self, "found_inf", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/optim/sgd.py", line 306, in sgd
+    func(
+    ~~~~^
+        params,
+        ^^^^^^^
+    ...<10 lines>...
+        found_inf=found_inf,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/csehome/m25csa019/miniconda3/lib/python3.13/site-packages/torch/optim/sgd.py", line 380, in _single_tensor_sgd
+    param.add_(grad, alpha=-lr)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,17 @@
+.git
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.db
+.ipynb_checkpoints
+data/
+outputs/
+wandb/
+.env
+.env.local
+.env.sample
+Dockerfile
+.dockerignore
+README.md
